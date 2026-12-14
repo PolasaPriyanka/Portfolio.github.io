@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polasa Priyanka | UAV Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080f19;
+  --surface:#101c2a;
+  --surface2:#142538;
+  --cyan:#5be4dc;
+  --blue:#6aaeff;
+  --text:#eaf2fa;
+  --muted:#91a3b6;
+  --border:rgba(160,190,220,.13);
+}
+
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body {background:var(--bg);color:var(--text);font-family:Manrope,sans-serif;line-height:1.7}
+a {color:inherit;text-decoration:none}
+.wrap {width:min(1120px,90%);margin:auto}
+section {padding:100px 0}
+
+.site-header {
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,15,25,.91);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav {height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand {font-size:23px;font-weight:800;color:var(--cyan);letter-spacing:-1px}
+.brand span {color:white}
+.navlinks {display:flex;gap:22px}
+.navlinks a {font-size:11px;color:var(--muted);font-weight:700;transition:.2s}
+.navlinks a:hover {color:var(--cyan)}
+.nav-cta {font:11px 'DM Mono';color:var(--cyan);border:1px solid var(--cyan);border-radius:25px;padding:9px 15px}
+
+.hero {
+  min-height:680px;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 30%,rgba(42,168,183,.16),transparent 38%),
+    linear-gradient(125deg,#080f19,#0c1b2a);
+  position:relative;overflow:hidden;
+}
+.hero:after {
+  content:"";position:absolute;right:-100px;top:70px;
+  width:420px;height:420px;border:1px solid rgba(91,228,220,.08);
+  border-radius:50%;box-shadow:0 0 0 45px rgba(91,228,220,.025),0 0 0 90px rgba(91,228,220,.02);
+}
+.hero-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center;position:relative;z-index:1}
+.eyebrow,.kicker {font:11px 'DM Mono';color:var(--cyan);letter-spacing:2px;text-transform:uppercase}
+.hero h1 {font-size:clamp(58px,8vw,91px);line-height:1.03;letter-spacing:-5px;margin:23px 0}
+.hero h1 span {color:var(--cyan)}
+.hero-copy {font-size:14px;color:var(--muted);max-width:550px;margin-bottom:28px}
+.actions {display:flex;gap:12px;flex-wrap:wrap}
+.btn {display:inline-flex;gap:9px;align-items:center;padding:12px 19px;border:1px solid var(--border);border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.7px;transition:.25s}
+.btn.primary {background:var(--cyan);border-color:var(--cyan);color:#07121c}
+.btn:hover {transform:translateY(-3px)}
+.scroll-note {margin-top:65px;color:var(--muted);font:10px 'DM Mono';letter-spacing:2px}
+
+/* HERO DRONE IMAGE */
+.hero-drone {
+  position:relative;
+  width:100%;
+  height:390px;
+  border:1px solid rgba(91,228,220,.25);
+  border-radius:24px;
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+.hero-drone img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:.85;
+  filter:brightness(.75) contrast(1.08);
+}
+.image-overlay {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,rgba(8,15,25,.85),transparent 45%),
+    linear-gradient(90deg,rgba(8,15,25,.15),transparent);
+  pointer-events:none;
+}
+.drone-caption {
+  position:absolute;
+  bottom:18px;
+  left:20px;
+  right:20px;
+  display:flex;
+  justify-content:space-between;
+  font:10px 'DM Mono';
+  letter-spacing:1.5px;
+  color:white;
+}
+.drone-caption .online {color:var(--cyan)}
+
+.section-head {margin-bottom:42px}
+.section-head h2 {font-size:clamp(32px,5vw,47px);letter-spacing:-2px;margin-top:10px;line-height:1.2}
+.section-head p {color:var(--muted);font-size:13px;max-width:650px;margin-top:12px}
+
+.about-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.about-copy {font-size:14px;color:var(--muted)}
+.about-copy strong {color:var(--text)}
+.about-copy p+p {margin-top:17px}
+.about-points {display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.pill {background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:7px 12px;font:10px 'DM Mono';color:#c5d7e7}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stat {background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:21px}
+.stat h3 {font-size:27px;color:var(--cyan)}
+.stat p {font-size:10px;color:var(--muted);margin-top:3px}
+
+.code-window {margin-top:38px;background:#0d1927;border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.code-title {padding:12px 17px;background:#142538;display:flex;justify-content:space-between;color:var(--muted);font:10px 'DM Mono'}
+.code-content {padding:22px;font:11px 'DM Mono';line-height:2;color:#c6d6e6;overflow-x:auto}
+.code-content .blue {color:#79c5ff}
+.code-content .green {color:#b5edc9}
+.code-content .cyan {color:var(--cyan)}
+
+.skills-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill {background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:23px;transition:.25s}
+.skill:hover,.project:hover {transform:translateY(-5px);border-color:rgba(91,228,220,.5)}
+.skill-icon {font-size:21px;color:var(--cyan);margin-bottom:15px}
+.skill h3 {font-size:15px;margin-bottom:10px}
+.skill p {font-size:11px;color:var(--muted);line-height:1.8}
+.tags {display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag {font:9px 'DM Mono';color:#c2d8e9;background:#192d40;border-radius:20px;padding:5px 9px}
+
+.tools-panel {margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px}
+.tools-panel h3 {font-size:14px;margin-bottom:14px}
+.tool-list {display:flex;flex-wrap:wrap;gap:10px}
+.tool {padding:9px 14px;border-radius:12px;background:var(--surface2);font-size:11px;color:#c5d7e7}
+
+.projects-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project {background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:25px;transition:.25s}
+.project-top {display:flex;justify-content:space-between;align-items:center}
+.project-icon {font-size:23px;color:var(--cyan)}
+.project-no {font:10px 'DM Mono';color:var(--cyan)}
+.project h3 {font-size:17px;margin:17px 0 9px}
+.project p {font-size:12px;color:var(--muted);line-height:1.8}
+.project .tags {margin-top:17px}
+
+.timeline {border-left:1px solid rgba(91,228,220,.4);margin-left:10px;padding-left:32px}
+.timeline-item {position:relative;padding:0 0 40px}
+.timeline-item:before {content:"";position:absolute;left:-39px;top:7px;width:12px;height:12px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px rgba(91,228,220,.5)}
+.date {font:10px 'DM Mono';color:var(--cyan)}
+.timeline-item h3 {font-size:19px;margin:8px 0 3px}
+.company {font-size:12px;color:var(--muted);margin-bottom:13px}
+.timeline-item ul {padding-left:18px;color:var(--muted);font-size:12px}
+.timeline-item li {margin:7px 0}
+
+.education-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.education-card {background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:23px}
+.education-card h3 {font-size:16px}
+.education-card p {font-size:12px;color:var(--muted);margin-top:7px}
+.edu-year {font:10px 'DM Mono';color:var(--cyan);margin-top:13px}
+
+.academic {margin-top:30px}
+.academic h3 {font-size:15px;margin-bottom:13px}
+.academic-list {display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.academic-item {padding:19px;background:var(--surface);border:1px solid var(--border);border-radius:17px}
+.academic-item strong {font-size:12px}
+.academic-item p {font-size:11px;color:var(--muted);margin-top:7px}
+
+.contact {
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(40,130,150,.2),transparent 60%),#0a1725
+}
+.contact h2 {font-size:clamp(35px,6vw,57px);line-height:1.15;letter-spacing:-2px;margin:15px 0}
+.contact h2 span {color:var(--cyan)}
+.contact p {font-size:13px;color:var(--muted);margin:15px 0 27px}
+.contact-links {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact-links a {border:1px solid var(--border);border-radius:25px;padding:11px 17px;font-size:11px;color:var(--muted);transition:.2s}
+.contact-links a:hover {border-color:var(--cyan);color:var(--cyan)}
+.contact-details {margin-top:30px;color:var(--muted);font:11px 'DM Mono'}
+
+footer {border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font:10px 'DM Mono'}
+
+@media(max-width:900px) {
+  .navlinks {gap:12px}
+  .navlinks a {font-size:10px}
+  .hero-grid,.about-grid {grid-template-columns:1fr}
+  .hero-drone {max-width:620px;height:320px}
+  .skills-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px) {
+  section {padding:72px 0}
+  .nav {height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0}
+  .navlinks {order:3;width:100%;overflow-x:auto;padding:6px 0 10px}
+  .nav-cta {margin-left:auto}
+  .hero {padding:70px 0}
+  .hero h1 {letter-spacing:-3px}
+  .hero-drone {height:250px}
+  .skills-grid,.projects-grid,.education-grid,.academic-list {grid-template-columns:1fr}
+  .stats {gap:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home">PP<span>//</span></a>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+  </div>
+</header>
+
+<!-- 01. HOME -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">OPEN_TO_WORK: UAV_ENGINEER</div>
+      <h1>Model.<br><span>Integrate.</span><br>Fly._</h1>
+
+      <p class="hero-copy">
+        UAV Engineer with hands-on experience in autonomous UAVs,
+        flight simulation, ArduPilot systems and robotics integration.
+        Working across modelling, hardware integration and real-world testing.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#projects">VIEW MY WORK ↘</a>
+        <a class="btn" href="resume.pdf" download>
+          <i class="fa-solid fa-download"></i> DOWNLOAD RESUME
+        </a>
+      </div>
+
+      <div class="scroll-note">↓ &nbsp; SCROLL TO EXPLORE</div>
+    </div>
+
+    <!-- DRONE IMAGE -->
+    <div class="hero-drone">
+      <img
+        src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1200&q=85"
+        alt="Drone flying outdoors"
+      >
+      <div class="image-overlay"></div>
+      <div class="drone-caption">
+        <span>UAV SYSTEMS</span>
+        <span class="online">● FLIGHT READY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02. ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">02. // ABOUT ME</div>
+      <h2>Engineering Beyond<br>the Simulation.</h2>
+      <p>A journey across UAV development, simulation, integration and flight testing.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>
+          I am a <strong>UAV Engineer</strong> with an Electrical and
+          Electronics Engineering background, currently working at
+          NMICPS TiHAN Foundation, IIT Hyderabad.
+        </p>
+        <p>
+          My work involves UAV modelling, ArduPilot customization,
+          sensor integration, ROS-based systems and practical
+          flight testing. I enjoy connecting simulation with
+          real-world engineering applications.
+        </p>
+
+        <div class="about-points">
+          <span class="pill">✈ UAV Development</span>
+          <span class="pill">⚙ Flight Simulation</span>
+          <span class="pill">◈ Sensor Integration</span>
+          <span class="pill">⌘ Robotics</span>
+        </div>
+      </div>
+
+      </div>
+
+     </div>
+</section>
+
+<!-- 03. TOOLKIT -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">03. // TOOLKIT</div>
+      <h2>Technical Skills & Competencies.</h2>
+      <p>A practical engineering toolkit spanning UAV systems, modelling, robotics and sensor integration.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill">
+        <div class="skill-icon">⚙</div>
+        <h3>Modelling & Simulation</h3>
+        <p>UAV dynamics modelling, control systems and simulation-based validation.</p>
+        <div class="tags">
+          <span class="tag">MATLAB</span><span class="tag">Simulink</span>
+          <span class="tag">SIL</span><span class="tag">SITL</span>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">✈</div>
+        <h3>UAV & Autopilot Systems</h3>
+        <p>Flight-controller integration, firmware customization and flight testing.</p>
+        <div class="tags">
+          <span class="tag">ArduPilot</span><span class="tag">PX4</span>
+          <span class="tag">Pixhawk</span><span class="tag">Mission Planner</span>
+          <span class="tag">QGroundControl</span>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">⌘</div>
+        <h3>Programming</h3>
+        <p>Programming and scripting for UAV development and engineering applications.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">C</span>
+          <span class="tag">C++</span><span class="tag">Lua</span>
+        </div>
+      </div>
+
+     
+      <div class="skill">
+        <div class="skill-icon">⌖</div>
+        <h3>Sensor Integration</h3>
+        <p>Integration and testing of sensing systems for UAV positioning and inspection.</p>
+        <div class="tags">
+          <span class="tag">3D LiDAR</span><span class="tag">1D LiDAR</span>
+          <span class="tag">Optical Flow</span><span class="tag">Livox</span>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">▦</div>
+        <h3>UAV Engineering</h3>
+        <p>Multirotor assembly, configuration, calibration and system-level testing.</p>
+        <div class="tags">
+          <span class="tag">UAV Assembly</span><span class="tag">Calibration</span>
+          <span class="tag">Tuning</span><span class="tag">OnShape</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-panel">
+      <h3>🛠 Engineering Tool Suite</h3>
+      <div class="tool-list">
+        <span class="tool">MATLAB</span>
+        <span class="tool">Simulink</span>
+        <span class="tool">ArduPilot</span>
+        <span class="tool">PX4</span>
+        <span class="tool">Mission Planner</span>
+        <span class="tool">QGroundControl</span>
+        <span class="tool">ROS</span>
+        <span class="tool">Python</span>
+        <span class="tool">OnShape</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04. PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">04. // PROJECTS</div>
+      <h2>Hands-On Projects.</h2>
+      <p>Engineering work across UAV development, autonomous systems, simulation and navigation.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">🛩️</span><span class="project-no">01 / INSPECTION</span></div>
+        <h3>Indoor Inspection UAV — 3D LiDAR & ROS</h3>
+        <p>
+          Assembled an indoor inspection UAV integrating a Livox 3D
+          LiDAR and ROS-based SLAM for real-time pose estimation.
+          Supported testing of the drone.
+        </p>
+        <div class="tags">
+          <span class="tag">ROS</span><span class="tag">Livox MID360</span>
+          <span class="tag">SLAM</span><span class="tag">3D Mapping</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">🤖</span><span class="project-no">02 / INTEGRATION</span></div>
+        <h3>Hybrid Rover–Drone Integration</h3>
+        <p>
+          Worked on integration of ground and aerial platforms,
+          communication and control strategies, and ArduPilot
+          scripting for coordinated mission execution.
+        </p>
+        <div class="tags">
+          <span class="tag">ArduPilot</span><span class="tag">UAV</span>
+          <span class="tag">Rover</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">🚁</span><span class="project-no">03 / FLIGHT SYSTEMS</span></div>
+        <h3>50 kg Payload UAV Development</h3>
+        <p>
+          Assembled, calibrated and tuned a heavy-lift UAV.
+          Conducted endurance and range tests to evaluate
+          system performance.
+        </p>
+        <div class="tags">
+          <span class="tag">UAV Assembly</span><span class="tag">Calibration</span>
+          <span class="tag">Tuning</span><span class="tag">Flight Testing</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">📡</span><span class="project-no">04 / NAVIGATION</span></div>
+        <h3>GPS-Denied UAV Positioning</h3>
+        <p>
+          Integrated optical flow for horizontal positioning
+          and 1D LiDAR for altitude estimation. Conducted
+          indoor and outdoor tests to evaluate stability and drift.
+        </p>
+        <div class="tags">
+          <span class="tag">Optical Flow</span><span class="tag">1D LiDAR</span>
+          <span class="tag">Positioning</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">📊</span><span class="project-no">05 / SIMULATION</span></div>
+        <h3>Quadcopter Modelling & ArduPilot SITL</h3>
+        <p>
+          Developed a high-fidelity quadcopter model in
+          MATLAB/Simulink and integrated it with ArduPilot SITL
+          and Mission Planner for closed-loop testing.
+        </p>
+        <div class="tags">
+          <span class="tag">MATLAB</span><span class="tag">Simulink</span>
+          <span class="tag">SITL</span><span class="tag">SIL</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">⚡</span><span class="project-no">06 / POWER ANALYSIS</span></div>
+        <h3>Simulation of Drone Power Analysis</h3>
+        <p>
+          Developed a MATLAB-based simulation to analyse
+          current and power consumption at 100 m altitude
+          under 30 m/s wind conditions.
+        </p>
+        <div class="tags">
+          <span class="tag">MATLAB</span><span class="tag">Power Analysis</span>
+          <span class="tag">Wind Disturbance</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">🔧</span><span class="project-no">07 / FIRMWARE</span></div>
+        <h3>ArduPilot Firmware Customization</h3>
+        <p>
+          Customized ArduPilot firmware builds for different
+          multirotor configurations and project-specific
+          flight-system requirements.
+        </p>
+        <div class="tags">
+          <span class="tag">ArduPilot</span><span class="tag">Firmware</span>
+          <span class="tag">Multirotor</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="project-icon">🚁</span><span class="project-no">08 / SWARM SYSTEMS</span></div>
+        <h3>Multi-UAV Swarm Coordination</h3>
+        <p>
+          Developed and flight-tested a four-UAV swarm formation
+    	  system using Cube Orange Plus flight controllers and RFD
+          telemetry communication. Worked on coordinated line,
+          square and triangular formations, vehicle-specific heading
+          estimation, GPS-based positioning, synchronized mission
+          execution and altitude management.
+        </p>
+        <div class="tags">
+          <span class="tag">4-UAV Swarm</span><span class="tag">RFD Telemetry</span>
+          <span class="tag">RTK</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 05. EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">05. // EXPERIENCE</div>
+      <h2>Professional Experience.</h2>
+      <p>Research and development experience in UAV systems, simulation and autonomous technologies.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="date">MAY 2025 — PRESENT</div>
+        <h3>Junior Research Assistant Fellow (JRAF)</h3>
+        <div class="company">NMICPS TiHAN Foundation · IIT Hyderabad, Telangana</div>
+        <ul>
+          <li>Working on hybrid rover–drone integration and ArduPilot scripting.</li>
+          <li>Assembled, calibrated and tuned a 50 kg payload-class UAV.</li>
+          <li>Worked on optical flow and LiDAR-based indoor positioning systems.</li>
+          <li>Developed an indoor inspection UAV using Livox 3D LiDAR and ROS SLAM.</li>
+          <li>Customized ArduPilot firmware for different UAV configurations.</li>
+          <li>Developed MATLAB-based tethered-drone power consumption simulation.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="date">MAY 2024 — APRIL 2025</div>
+        <h3>Research Intern</h3>
+        <div class="company">NMICPS TiHAN Foundation · IIT Hyderabad, Telangana</div>
+        <ul>
+          <li>Developed a high-fidelity quadcopter simulation model using MATLAB/Simulink.</li>
+          <li>Integrated the model with ArduPilot SITL and Mission Planner.</li>
+          <li>Implemented SIL interface for real-time data exchange using JSON communication.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06. EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">06. // EDUCATION</div>
+      <h2>Academic Background.</h2>
+      <p>Academic foundation in Electrical and Electronics Engineering.</p>
+    </div>
+
+    <div class="education-grid">
+      <div class="education-card">
+        <div class="project-icon">🎓</div>
+        <h3>Bachelor of Technology</h3>
+        <p>Electrical and Electronics Engineering</p>
+        <p>Rajiv Gandhi University of Knowledge Technologies, Basara</p>
+        <div class="edu-year">JUNE 2019 — MAY 2023</div>
+        <div class="tags"><span class="tag">CGPA: 7.9</span></div>
+      </div>
+
+      <div class="education-card">
+        <div class="project-icon">📘</div>
+        <h3>Academic Focus</h3>
+        <p>Power Electronics · Control Systems · Electrical Engineering</p>
+        <p>Simulation and analysis using MATLAB/Simulink.</p>
+        <div class="edu-year">ACADEMIC PROJECTS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07. CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker">07. // CONTACT</div>
+    <h2>Let's Connect &<br><span>Build What's Next.</span></h2>
+    <p>
+      Open to opportunities in UAV engineering,
+      simulation, robotics and autonomous systems.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:polasapriyanka9121@gmail.com">
+        <i class="fa-regular fa-envelope"></i> Email Me
+      </a>
+
+      <!-- Replace # with your LinkedIn URL -->
+      <a href="https://www.linkedin.com/in/priyanka-polasa/"
+          target="_blank"
+          rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+      </a>
+      
+    </div>
+
+    <div class="contact-details">
+      <p>POLASA PRIYANKA </p>
+      <p>polasapriyanka9121@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DESIGNED & BUILT BY POLASA PRIYANKA · UAV ENGINEERING PORTFOLIO · 2026
+</footer>
+
+</body>
+</html>
